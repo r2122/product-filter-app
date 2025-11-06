@@ -32,10 +32,12 @@ export default function Home() {
         const response = await fetch(API_URL);
         const data = await response.json();
         setProducts(data.products || []);
-        const uniqueCategories = [
-          ...new Set(data.products.map((p: any) => p.category)),
-        ].sort();
-        setCategories(uniqueCategories);
+       const uniqueCategories = Array.from(
+  new Set(data.products.map((p: any) => String(p.category)))
+).sort() as string[];
+
+setCategories(uniqueCategories);
+       
       } catch (err) {
         setError("Failed to fetch products.");
       } finally {
